@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equine Dental Chart</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Equine Dental Chart</h1>
+    <div class="header-actions">
+      <button id="btn-new" class="btn">New Chart</button>
+      <button id="btn-save" class="btn btn-primary">Save (JSON)</button>
+      <button id="btn-load" class="btn">Load (JSON)</button>
+      <button id="btn-print" class="btn">Print</button>
+      <input type="file" id="file-load" accept=".json" hidden>
+    </div>
+  </header>
+
+  <main>
+    <!-- Patient & Case Info -->
+    <section class="card patient-info">
+      <h2>Patient Information</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="owner-name">Owner</label>
+          <input type="text" id="owner-name" placeholder="Owner name">
+        </div>
+        <div class="form-group">
+          <label for="owner-address">Address</label>
+          <input type="text" id="owner-address" placeholder="Address">
+        </div>
+        <div class="form-group">
+          <label for="owner-email">Email</label>
+          <input type="email" id="owner-email" placeholder="Email">
+        </div>
+        <div class="form-group">
+          <label for="horse-name">Horse Name</label>
+          <input type="text" id="horse-name" placeholder="Horse name">
+        </div>
+        <div class="form-group">
+          <label for="horse-breed">Breed</label>
+          <input type="text" id="horse-breed" placeholder="Breed">
+        </div>
+        <div class="form-group">
+          <label for="horse-age">Age</label>
+          <input type="text" id="horse-age" placeholder="Age">
+        </div>
+        <div class="form-group">
+          <label for="horse-sex">Sex</label>
+          <select id="horse-sex">
+            <option value="">—</option>
+            <option value="mare">Mare</option>
+            <option value="gelding">Gelding</option>
+            <option value="stallion">Stallion</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="exam-date">Date</label>
+          <input type="date" id="exam-date">
+        </div>
+        <div class="form-group">
+          <label for="veterinarian">Veterinarian</label>
+          <input type="text" id="veterinarian" placeholder="Veterinarian name">
+        </div>
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input type="text" id="location" placeholder="Clinic / Location">
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinical Notes -->
+    <section class="card clinical-notes">
+      <h2>Clinical Notes</h2>
+      <div class="form-grid notes-grid">
+        <div class="form-group full-width">
+          <label for="anamnesis">Anamnesis</label>
+          <textarea id="anamnesis" rows="3" placeholder="History and presenting complaint..."></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label for="diagnosis-text">Diagnosis</label>
+          <textarea id="diagnosis-text" rows="2" placeholder="General diagnosis..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="treatment">Treatment</label>
+          <textarea id="treatment" rows="3" placeholder="Treatment performed..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="aftercare">Aftercare</label>
+          <textarea id="aftercare" rows="3" placeholder="Post-treatment instructions..."></textarea>
+        </div>
+        <div class="form-group full-width">
+          <label for="notes">Notes</label>
+          <textarea id="notes" rows="2" placeholder="Additional notes..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dental Chart -->
+    <section class="card dental-chart-section">
+      <h2>Dental Chart</h2>
+
+      <!-- Toolbar -->
+      <div class="toolbar">
+        <div class="tool-group">
+          <label>Tool:</label>
+          <button class="tool-btn active" data-tool="pointer" title="Select">
+            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 1l10 7-5 1-2 5z" fill="currentColor"/></svg>
+          </button>
+          <button class="tool-btn" data-tool="pencil" title="Draw">
+            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M12.1 1.3l2.6 2.6-9.7 9.7L2 15l1.4-3z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </button>
+          <button class="tool-btn" data-tool="circle" title="Circle">O</button>
+          <button class="tool-btn" data-tool="cross" title="Cross / X">X</button>
+          <button class="tool-btn" data-tool="line" title="Line">
+            <svg width="16" height="16" viewBox="0 0 16 16"><line x1="2" y1="14" x2="14" y2="2" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <button class="tool-btn" data-tool="eraser" title="Eraser">
+            <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="6" width="12" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="2" y1="10" x2="14" y2="10" stroke="currentColor" stroke-width="1"/></svg>
+          </button>
+        </div>
+        <div class="tool-group">
+          <label>Size:</label>
+          <button class="size-btn" data-size="2">S</button>
+          <button class="size-btn active" data-size="3">M</button>
+          <button class="size-btn" data-size="5">L</button>
+          <button class="size-btn" data-size="8">XL</button>
+        </div>
+        <div class="tool-group">
+          <label>Color:</label>
+          <button class="color-btn active" data-color="#2563eb" style="background:#2563eb" title="Blue"></button>
+          <button class="color-btn" data-color="#dc2626" style="background:#dc2626" title="Red"></button>
+          <button class="color-btn" data-color="#16a34a" style="background:#16a34a" title="Green"></button>
+          <button class="color-btn" data-color="#9333ea" style="background:#9333ea" title="Purple"></button>
+          <button class="color-btn" data-color="#ca8a04" style="background:#ca8a04" title="Yellow"></button>
+          <button class="color-btn" data-color="#0f172a" style="background:#0f172a" title="Black"></button>
+        </div>
+        <div class="tool-group">
+          <button class="btn btn-sm" id="btn-clear-drawing">Clear Drawing</button>
+          <button class="btn btn-sm" id="btn-undo">Undo</button>
+          <label class="toggle-label">
+            <input type="checkbox" id="toggle-numbers" checked> Numbers
+          </label>
+        </div>
+      </div>
+
+      <!-- SVG Chart -->
+      <div class="chart-container">
+        <svg id="dental-chart" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg">
+          <!-- Will be populated by JS -->
+        </svg>
+        <!-- Drawing overlay -->
+        <canvas id="drawing-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Diagnosis Table & Library -->
+    <section class="card diagnosis-section">
+      <div class="diagnosis-layout">
+        <div class="diagnosis-tables">
+          <h2>Tooth Diagnoses</h2>
+          <div class="table-pair">
+            <!-- Upper Right (100s) & Upper Left (200s) -->
+            <div class="tooth-table">
+              <h3>Upper Right (100)</h3>
+              <table>
+                <thead><tr><th>Tooth</th><th>Diagnosis</th><th>PD</th><th>MI</th><th>CA</th><th>EO</th></tr></thead>
+                <tbody id="table-100"></tbody>
+              </table>
+            </div>
+            <div class="tooth-table">
+              <h3>Upper Left (200)</h3>
+              <table>
+                <thead><tr><th>Tooth</th><th>Diagnosis</th><th>PD</th><th>MI</th><th>CA</th><th>EO</th></tr></thead>
+                <tbody id="table-200"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="table-pair">
+            <!-- Lower Right (400s) & Lower Left (300s) -->
+            <div class="tooth-table">
+              <h3>Lower Right (400)</h3>
+              <table>
+                <thead><tr><th>Tooth</th><th>Diagnosis</th><th>PD</th><th>MI</th><th>CA</th><th>EO</th></tr></thead>
+                <tbody id="table-400"></tbody>
+              </table>
+            </div>
+            <div class="tooth-table">
+              <h3>Lower Left (300)</h3>
+              <table>
+                <thead><tr><th>Tooth</th><th>Diagnosis</th><th>PD</th><th>MI</th><th>CA</th><th>EO</th></tr></thead>
+                <tbody id="table-300"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Condition Library -->
+        <div class="condition-library">
+          <h3>Condition Library</h3>
+          <div class="library-section">
+            <h4>Incisors</h4>
+            <ul class="condition-list" id="conditions-incisors"></ul>
+          </div>
+          <div class="library-section">
+            <h4>General</h4>
+            <ul class="condition-list" id="conditions-general"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/dental-chart.js"></script>
+  <script src="js/drawing.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
