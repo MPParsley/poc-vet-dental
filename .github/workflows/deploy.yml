@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["main", "claude/equine-dentist-frontend-Oc5dM"]
+    branches: ["claude/equine-dentist-frontend-Oc5dM"]
   workflow_dispatch:
 
 permissions:
